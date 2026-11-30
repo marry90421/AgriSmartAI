@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AgriSmartAI - Kisan Dost</title>
+<style>
+body { font-family: Arial; background: #e8f5e9; text-align: center; padding: 20px; }
+.box { background: white; padding: 20px; border-radius: 15px; max-width: 500px; margin: auto; }
+input, button { padding: 10px; margin: 10px; width: 90%; border-radius: 8px; }
+button { background: green; color: white; font-size: 16px; border: none; }
+#jawab { background: #fff3cd; padding: 15px; border-radius: 10px; margin-top: 15px; text-align: left; }
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🌾 AgriSmartAI</h1>
+<p>Kisan ka Digital Dost</p>
+<h3>Apna Sawal Likhen</h3>
+<input id="sawal" placeholder="Jaise: Pattay peelay ho rahe hain">
+<button onclick="poocho()">AI Se Poocho</button>
+<h3>Ya Fasal Ki Photo Dalen</h3>
+<input type="file" id="photo">
+<button onclick="photoBhejo()">Photo Check Karo</button>
+<div id="jawab">Yahan AI ka jawab ayega...</div>
+</div>
+<script>
+async function poocho() {
+  let s = document.getElementById("sawal").value;
+  let form = new FormData();
+  form.append("question", s);
+  let res = await fetch("/ask", { method: "POST", body: form });
+  let data = await res.json();
+  document.getElementById("jawab").innerHTML = "<b>Bimari:</b> " + data.bimari + "<br><b>Dawai:</b> " + data.dawai + "<br><b>Pani:</b> " + data.pani;
+}
+async function photoBhejo() {
+  let f = document.getElementById("photo").files[0];
+  let form = new FormData();
+  form.append("file", f);
+  let res = await fetch("/upload-photo", { method: "POST", body: form });
+  let data = await res.json();
+  document.getElementById("jawab").innerHTML = "<b>Bimari:</b> " + data.bimari + "<br><b>Dawai:</b> " + data.dawai + "<br><b>Pani:</b> " + data.pani;
+}
+</script>
+</body>
+</html>
